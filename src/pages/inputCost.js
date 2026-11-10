@@ -277,21 +277,6 @@ const InputCost = () => {
                   </td>
                 </tr>
                 <tr>
-                  <td>Jenis Biaya</td>
-                  <td>:</td>
-                  <td>
-                    <select 
-                      className="mb-2 border-[1px] border-[#000] rounded-lg p-2 w-full"
-                      onChange={(e) => setSelectedCostType(e.target.value)}
-                      value={selectedCostType}
-                    >
-                      {costTypes?.map((row, id) => (
-                        <option value={row.id}>{row.name}</option>
-                      ))}
-                    </select>
-                  </td>
-                </tr>
-                <tr>
                   <td>Keterangan</td>
                   <td>:</td>
                   <td>

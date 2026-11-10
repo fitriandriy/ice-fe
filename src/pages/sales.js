@@ -26,6 +26,8 @@ const Sales = () => {
 
   const [totalPembelian, setTotalPembelian] = useState(0);
   const [totalTonase, setTotalTonase] = useState(0);
+  const [totalQty10, setTotalQty10] = useState(0);
+  const [totalQty5, setTotalQty5] = useState(0);
 
   const [importedData, setImportedData] = useState([]);
   const [filteredReports, setFilteredReports] = useState([]);
@@ -88,12 +90,39 @@ const Sales = () => {
       (acc, curr) => acc + Number(curr.quantity), 0
     );
 
+    const totalQty10 = filtered.reduce(
+      (acc, curr) =>
+        acc +
+        curr.item.reduce(
+          (itemAcc, item) =>
+            item.product_id === 1
+              ? itemAcc + Number(item.quantity)
+              : itemAcc,
+          0
+        ),
+      0
+    );
+
+    const totalQty5 = filtered.reduce(
+      (acc, curr) =>
+        acc +
+        curr.item.reduce(
+          (itemAcc, item) =>
+            item.product_id === 2
+              ? itemAcc + Number(item.quantity)
+              : itemAcc,
+          0
+        ),
+      0
+    );
+
     const totalPrice = filtered.reduce(
       (acc, curr) => acc + Number(curr.total_price), 0
     );
 
     setTotalTonase(totalQty);
-
+    setTotalQty10(totalQty10);
+    setTotalQty5(totalQty5);
     setTotalPembelian(totalPrice);
 
   }, [searchTerm, importedData]);
@@ -140,6 +169,32 @@ const Sales = () => {
         0
       );
 
+      const totalQty10 = updatedFilteredReports.reduce(
+        (acc, curr) =>
+          acc +
+          curr.item.reduce(
+            (itemAcc, item) =>
+              item.product_id === 1
+                ? itemAcc + Number(item.quantity)
+                : itemAcc,
+            0
+          ),
+        0
+      );
+
+      const totalQty5 = updatedFilteredReports.reduce(
+        (acc, curr) =>
+          acc +
+          curr.item.reduce(
+            (itemAcc, item) =>
+              item.product_id === 2
+                ? itemAcc + Number(item.quantity)
+                : itemAcc,
+            0
+          ),
+        0
+      );
+
       const totalPrice =
         updatedFilteredReports.reduce(
           (acc, curr) =>
@@ -149,6 +204,8 @@ const Sales = () => {
         );
 
       setTotalTonase(totalQty);
+      setTotalQty10(totalQty10);
+      setTotalQty5(totalQty5);
       setTotalPembelian(totalPrice);
       Swal.fire({
         icon: "success",
@@ -457,7 +514,7 @@ const Sales = () => {
               </th>
 
               <th className="sticky top-0 z-20 bg-[#222C5F] text-white rounded-lg py-2">
-                Quantity
+                Qty (Kg)
               </th>
 
               <th className="sticky top-0 z-20 bg-[#222C5F] text-white rounded-lg py-2">
@@ -500,9 +557,15 @@ const Sales = () => {
               <tr
                 key={row.id}
                 className={`
-                ${
-                  row.status === "lunas" ? "bg-blue-100 hover:bg-blue-200" : ""
-                } hover:bg-gray-100 cursor-pointer`}
+                  ${
+                    idx === activeRow
+                      ? "bg-[#b2b2b2] hover:bg-blue-200"
+                      : row.status === "lunas"
+                        ? "bg-blue-100 hover:bg-blue-200"
+                        : "hover:bg-gray-100"
+                  }
+                  cursor-pointer
+                `}
                 onClick={() => setActiveRow(idx)}
               >
 
@@ -649,7 +712,19 @@ const Sales = () => {
         <div className="flex gap-2">
           <p>Total Tonase :</p>
           <p className="bg-[#E2EAE3] px-5 rounded-md">
-            {formatNumber(totalTonase)} KG
+            {formatNumber((totalQty10*10)+(totalQty5*5))} Kg
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <p>Total 10 kg :</p>
+          <p className="bg-[#E2EAE3] px-5 rounded-md">
+            {formatNumber(totalQty10)} Bag
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <p>Total 5 Kg :</p>
+          <p className="bg-[#E2EAE3] px-5 rounded-md">
+            {formatNumber(totalQty5)} Bag
           </p>
         </div>
       </div>
