@@ -20,8 +20,8 @@ const Do = () => {
   const [editModal, setEditModal] = useState(false)
   const [drivers, setDrivers] = useState([])
   const [driver, setDriver] = useState(1)
-  const [amount10kg, setAmount10kg] = useState([])
-  const [amount5kg, setAmount5kg] = useState([])
+  const [amount10kg, setAmount10kg] = useState(0)
+  const [amount5kg, setAmount5kg] = useState(0)
   const [dataPengisian, setDataPengisian] = useState([])
   const [activeRow, setActiveRow] = useState()
   const [terjual_10kg, set_terjual_10kg] = useState()
@@ -36,8 +36,8 @@ const Do = () => {
     set_terjual_5kg("")
     set_retur_10kg("")
     set_retur_5kg("")
-    setAmount10kg("")
-    setAmount5kg("")
+    setAmount10kg(0)
+    setAmount5kg(0)
   }
   
   const handleCreate = async () => {

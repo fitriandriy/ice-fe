@@ -19,6 +19,8 @@ const Costs = () => {
   );
 
   const [totalSaldo, setTotalSaldo] = useState(0);
+  const [totalDebit, setTotalDebit] = useState(0);
+  const [totalCredit, setTotalCredit] = useState(0);
 
   const [importedData, setImportedData] = useState([]);
   const [filteredReports, setFilteredReports] = useState([]);
@@ -79,6 +81,12 @@ const Costs = () => {
   useEffect(() => {
     const filtered = importedData.filter((row) => row.description?.toLowerCase().includes(searchTerm.toLowerCase()))
     setFilteredReports(filtered)
+
+    const totalDebit = filtered.reduce((acc, row) => acc + (row.debit || 0), 0);
+    const totalCredit = filtered.reduce((acc, row) => acc + (row.credit || 0), 0);
+    
+    setTotalDebit(totalDebit);
+    setTotalCredit(totalCredit);
   }, [searchTerm, importedData])
 
   const handleSearch = async () => {
@@ -292,7 +300,20 @@ const Costs = () => {
           <p className="bg-[#E2EAE3] px-5 rounded-md">
             Rp. {formatNumber(totalSaldo)}
           </p>
-
+        </div>
+        <div className="flex gap-5">
+          <div className="flex gap-2">
+            <p>Total Debit :</p>
+            <p className="bg-[#E2EAE3] px-5 rounded-md">
+              Rp. {formatNumber(totalDebit)}
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <p>Total Credit :</p>
+            <p className="bg-[#E2EAE3] px-5 rounded-md">
+              Rp. {formatNumber(totalCredit)}
+            </p>
+          </div>
         </div>
       </div>
     </div>

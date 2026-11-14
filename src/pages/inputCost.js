@@ -29,7 +29,7 @@ const InputCost = () => {
       const month = String(d.getMonth() + 1).padStart(2, "0");
       const year = String(d.getFullYear()).slice(-2);
 
-      const prefix = `K${day}${month}${year}`;
+      const prefix = `N${day}${month}${year}`;
       const lastNumber = Number(latest_id.data.data[0].transaction_number.split("-")[1]);
       const nextNumber = String(lastNumber + 1).padStart(3, "0");
       setNoTrans(`${prefix}-${nextNumber}`);
@@ -65,7 +65,7 @@ const InputCost = () => {
       const month = String(d.getMonth() + 1).padStart(2, "0");
       const year = String(d.getFullYear()).slice(-2);
 
-      const prefix = `K${day}${month}${year}`;
+      const prefix = `N${day}${month}${year}`;
       const lastNumber = Number(latest_id.data.data[0].transaction_number.split("-")[1]);
       const nextNumber = String(lastNumber + 1).padStart(3, "0");
       setNoTrans(`${prefix}-${nextNumber}`);
@@ -107,7 +107,7 @@ const InputCost = () => {
         const month = String(d.getMonth() + 1).padStart(2, "0");
         const year = String(d.getFullYear()).slice(-2);
 
-        const prefix = `K${day}${month}${year}`;
+        const prefix = `N${day}${month}${year}`;
 
         latest_id.data.data.length < 1 ? 
           setNoTrans(`${prefix}-001`)
@@ -133,7 +133,7 @@ const InputCost = () => {
         const month = String(d.getMonth() + 1).padStart(2, "0");
         const year = String(d.getFullYear()).slice(-2);
 
-        const prefix = `K${day}${month}${year}`;
+        const prefix = `N${day}${month}${year}`;
 
         latest_id.data.data.length < 1 ? 
           setNoTrans(`${prefix}-001`)

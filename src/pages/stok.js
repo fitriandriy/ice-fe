@@ -345,7 +345,7 @@ const Stok = () => {
                     </td>
                     <td>:</td>
                     <td>
-                      <input type="date" value={returDate} onChange={setReturDate} className="border-[1px] p-2 w-full rounded-lg border-[#848484]" />
+                      <input type="date" value={returDate} onChange={(e) => setReturDate(e.target.value)} className="border-[1px] p-2 w-full rounded-lg border-[#848484]" />
                     </td>
                   </tr>
                   <tr>

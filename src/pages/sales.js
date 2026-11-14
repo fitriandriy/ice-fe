@@ -25,13 +25,12 @@ const Sales = () => {
   );
 
   const [totalPembelian, setTotalPembelian] = useState(0);
-  const [totalTonase, setTotalTonase] = useState(0);
   const [totalQty10, setTotalQty10] = useState(0);
   const [totalQty5, setTotalQty5] = useState(0);
 
   const [importedData, setImportedData] = useState([]);
   const [filteredReports, setFilteredReports] = useState([]);
-  const [activeRow, setActiveRow] = useState(1);
+  const [activeRow, setActiveRow] = useState(0);
   const [searchTerm, setSearchTerm] = useState("");
   const [transactionModal, setTransactionModal] = useState(false);
   const [selectedBank, setSelectedBank] = useState(1);
@@ -39,6 +38,8 @@ const Sales = () => {
   const [nominal, setNominal] = useState();
   const [saleId, setSaleId] = useState();
   const [detailTransactionModal, setDetailTransactionModal] = useState(false);
+  const [driverName, setDriverName] = useState("")
+  const [paymentStatus, setPaymentStatus] = useState("ALL")
 
   const fetchSales = async (start, end) => {
     try {
@@ -80,15 +81,22 @@ const Sales = () => {
     const filtered = importedData.filter((row) =>
       row.customer
         ?.toLowerCase()
-        .includes(searchTerm.toLowerCase())
+        .includes(searchTerm.toLowerCase()) 
+        && 
+      row.driver.name
+        ?.toLowerCase()
+        .includes(driverName?.toLowerCase())
+        &&
+      (
+        paymentStatus === "ALL"
+          ? ["lunas", "hutang"].includes(row.status)
+          : paymentStatus === "LUNAS"
+          ? row.status === "lunas"
+          : row.status === "hutang"
+      )
     );
 
     setFilteredReports(filtered);
-
-    // RECALCULATE TOTAL
-    const totalQty = filtered.reduce(
-      (acc, curr) => acc + Number(curr.quantity), 0
-    );
 
     const totalQty10 = filtered.reduce(
       (acc, curr) =>
@@ -120,12 +128,11 @@ const Sales = () => {
       (acc, curr) => acc + Number(curr.total_price), 0
     );
 
-    setTotalTonase(totalQty);
     setTotalQty10(totalQty10);
     setTotalQty5(totalQty5);
     setTotalPembelian(totalPrice);
 
-  }, [searchTerm, importedData]);
+  }, [searchTerm, driverName, paymentStatus, importedData]);
 
   const handleSearch = async () => {
     await fetchSales(startDate, EndDate);
@@ -163,12 +170,6 @@ const Sales = () => {
       setImportedData(updatedImportedData);
       setFilteredReports(updatedFilteredReports);
 
-      const totalQty = updatedFilteredReports.reduce(
-        (acc, curr) =>
-          acc + Number(curr.quantity),
-        0
-      );
-
       const totalQty10 = updatedFilteredReports.reduce(
         (acc, curr) =>
           acc +
@@ -203,7 +204,6 @@ const Sales = () => {
           0
         );
 
-      setTotalTonase(totalQty);
       setTotalQty10(totalQty10);
       setTotalQty5(totalQty5);
       setTotalPembelian(totalPrice);
@@ -289,6 +289,16 @@ const Sales = () => {
           popup: "rounded-xl w-[350px] text-sm"
         }
       });
+    }
+  };
+
+  const handleKeyUp = (e) => {
+    if (e.key === "ArrowUp") {
+      setActiveRow((prev) => prev - 1);
+    }
+
+    if (e.key === "ArrowDown") {
+      setActiveRow((prev) => prev + 1);
     }
   };
 
@@ -440,7 +450,7 @@ const Sales = () => {
       </div>
 
       {/* filter data */}
-      <div className="flex gap-5 px-10 py-5">
+      <div className="flex gap-5 px-10 py-5 justify-between">
         <div className="flex gap-5">
           <input
             placeholder="Cari nama supplier"
@@ -448,6 +458,15 @@ const Sales = () => {
             value={searchTerm}
             onChange={(e) =>
               setSearchTerm(e.target.value)
+            }
+          />
+
+          <input
+            placeholder="Filter by driver"
+            className="border rounded-full px-5 border-[#5a5a5a]"
+            value={driverName}
+            onChange={(e) =>
+              setDriverName(e.target.value)
             }
           />
 
@@ -478,6 +497,18 @@ const Sales = () => {
           >
             CARI
           </button>
+        </div>
+        <div className="flex gap-3 items-center">
+          <label>Status:</label>
+          <select
+            value={paymentStatus}
+            onChange={(e) => setPaymentStatus(e.target.value)}
+            className="border rounded-full px-5 border-[#5a5a5a] py-1"
+            >
+            <option>ALL</option>
+            <option>HUTANG</option>
+            <option>LUNAS</option>
+          </select>
         </div>
       </div>
 
@@ -551,7 +582,7 @@ const Sales = () => {
             </tr>
           </thead>
 
-          <tbody>
+          <tbody onKeyUp={handleKeyUp} tabIndex={0} className="outline-none">
             {filteredReports.map((row, idx) => (
 
               <tr
@@ -559,9 +590,9 @@ const Sales = () => {
                 className={`
                   ${
                     idx === activeRow
-                      ? "bg-[#b2b2b2] hover:bg-blue-200"
+                      ? "bg-[#b2b2b2] hover:bg-[#b2b2b2]"
                       : row.status === "lunas"
-                        ? "bg-blue-100 hover:bg-blue-200"
+                        ? "bg-blue-100 hover:bg-[#b2b2b2]"
                         : "hover:bg-gray-100"
                   }
                   cursor-pointer
