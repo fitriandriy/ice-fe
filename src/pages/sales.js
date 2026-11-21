@@ -612,7 +612,7 @@ const Sales = () => {
                 </td>
 
                 <td className="py-2 px-2 truncate">
-                  {row.customer}
+                  {row.customer} {row.description ? `${row.description}` : ""}
                 </td>
 
                 <td className="text-center py-2">

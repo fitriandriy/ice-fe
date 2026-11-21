@@ -128,7 +128,7 @@ const SearchModal = ({
 
         <div className="max-h-[350px] overflow-y-auto px-4 pb-4">
 
-          <table className="w-full border-collapse">
+          <table className="w-full border-collapse text-center">
 
             <thead>
 
@@ -139,7 +139,7 @@ const SearchModal = ({
 
                     <th
                       key={col.accessor}
-                      className="border p-2 text-left"
+                      className="border p-2 text-center"
                     >
                       {col.header}
                     </th>

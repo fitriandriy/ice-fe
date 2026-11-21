@@ -354,10 +354,10 @@ const Do = () => {
                   <p className="my-2 rounded-md py-1 px-3 border-[#000]">{dataPengisian.find((row) => row.id === activeRow)?.muat_10kg}</p>
                 </td>
                 <td>
-                  <input value={terjual_10kg} onChange={(e) => set_terjual_10kg(e.target.value)} className="border my-2 rounded-md text-center py-1 px-3 border-[#000]"></input>
+                  <input type="number" value={terjual_10kg} onChange={(e) => set_terjual_10kg(e.target.value)} className="border my-2 rounded-md text-center py-1 px-3 border-[#000]"></input>
                 </td>
                 <td>
-                  <input value={retur_10kg} onChange={(e) => set_retur_10kg(e.target.value)} className="border my-2 rounded-md text-center py-1 px-3 border-[#000]"></input>
+                  <input type="number" value={retur_10kg} onChange={(e) => set_retur_10kg(e.target.value)} className="border my-2 rounded-md text-center py-1 px-3 border-[#000]"></input>
                 </td>
               </tr>
               <tr>
@@ -368,10 +368,10 @@ const Do = () => {
                   <p className="my-2 rounded-md py-1 px-3 border-[#000]">{dataPengisian.find((row) => row.id === activeRow)?.muat_5kg}</p>
                 </td>
                 <td>
-                  <input value={terjual_5kg} onChange={(e) => set_terjual_5kg(e.target.value)} className="border my-2 rounded-md text-center py-1 px-3 border-[#000]"></input>
+                  <input type="number" value={terjual_5kg} onChange={(e) => set_terjual_5kg(e.target.value)} className="border my-2 rounded-md text-center py-1 px-3 border-[#000]"></input>
                 </td>
                 <td>
-                  <input value={retur_5kg} onChange={(e) => set_retur_5kg(e.target.value)} className="border my-2 rounded-md text-center py-1 px-3 border-[#000]"></input>
+                  <input type="number" value={retur_5kg} onChange={(e) => set_retur_5kg(e.target.value)} className="border my-2 rounded-md text-center py-1 px-3 border-[#000]"></input>
                 </td>
               </tr>
             </table>

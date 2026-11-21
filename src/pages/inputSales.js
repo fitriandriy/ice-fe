@@ -20,6 +20,7 @@ const InputSales = () => {
   const [bank, setBank] = useState([]);
   const [selectedBank, setSelectedBank] = useState(1);
   const [tempo, setTempo] = useState(1);
+  const [description, setDescription] = useState();
 
   const [date, setDate] = useState(
     new Date().toISOString().split("T")[0]
@@ -35,6 +36,7 @@ const InputSales = () => {
   });
   const [items, setItems] = useState([]);
   const customerBtnRef = useRef();
+  const descriptionRef = useRef();
   const productRef = useRef();
   const driverRef = useRef();
   const qtyRef = useRef();
@@ -91,7 +93,7 @@ const InputSales = () => {
     setSelectedCustomer(row);
     setCustomerModal(false);
     setTimeout(() => {
-      driverRef.current?.focus();
+      descriptionRef.current?.focus();
     }, 100);
   };
 
@@ -123,7 +125,7 @@ const InputSales = () => {
       product_id: draftItem.product.id,
       product_name: draftItem.product.name,
       quantity: Number(draftItem.quantity),
-      price: Number(draftItem.price),
+      price: Number(draftItem.price - selectedCustomer?.discount),
       total:
         Number(draftItem.quantity) *
         Number(draftItem.price)
@@ -180,6 +182,7 @@ const InputSales = () => {
       driver_id: selectedDriver?.id || null,
       bank_account_id: selectedBank || null,
       status: status,
+      description: description,
       discount: Number(discount),
       tempo: Number(tempo),
       total: grandTotal - Number(discount),
@@ -202,6 +205,9 @@ const InputSales = () => {
         quantity: "",
         price: ""
       });
+
+      setDescription("")
+      setSelectedDriver(null)
 
       setSelectedCustomer(null);
       customerBtnRef.current?.focus();
@@ -231,6 +237,10 @@ const InputSales = () => {
           {
             header: "Nama Customer",
             accessor: "name"
+          },
+          {
+            header: "Alamat",
+            accessor: "address"
           }
         ]}
         onClose={() => setCustomerModal(false)}
@@ -267,6 +277,10 @@ const InputSales = () => {
           {
             header: "Nama Driver",
             accessor: "name"
+          },
+          {
+            header: "Nomor Polisi",
+            accessor: "police_number"
           }
         ]}
         onClose={() => setDriverModal(false)}
@@ -331,7 +345,7 @@ const InputSales = () => {
                   <input
                     className="border rounded-md px-3 py-1 ml-2 border-[#000] w-full"
                     type="number"
-                    value={formatNumber(discount)}
+                    value={discount}
                     onChange={(e) => setDiscount(e.target.value)}
                   />
                 </td>
@@ -380,6 +394,18 @@ const InputSales = () => {
               }
             }}
           />
+          <input
+            placeholder="Deskripsi"
+            className="border rounded-md px-3 w-72 cursor-pointer"
+            value={description}
+            onChange={(e) => setDescription(e.target.value)}
+            ref={descriptionRef}
+            onKeyDown={(e)=>{
+              if(e.key==="Enter"){
+                driverRef.current.focus();
+              }
+            }}
+          ></input>
           <input
             ref={driverRef}
             readOnly
@@ -439,6 +465,7 @@ const InputSales = () => {
               </td>
               <td>
                 <input
+                  type="number"
                   ref={qtyRef}
                   value={draftItem.quantity}
                   className="border w-full p-2"
@@ -457,6 +484,24 @@ const InputSales = () => {
               </td>
               <td>
                 <input
+                  type="number"
+                  ref={priceRef}
+                  value={ (listProduct.find((row) => row.id === draftItem.product?.id)?.price || draftItem.price) - selectedCustomer?.discount }
+                  className="border w-full p-2"
+                  onChange={(e)=>{
+                    setDraftItem(prev=>({
+                      ...prev,
+                      price:e.target.value
+                    }));
+                  }}
+                  onKeyDown={(e)=>{
+                    if(e.key==="Enter"){
+                      handleAddItem();
+                    }
+                  }}
+                />
+                {/* <input
+                  type="number"
                   ref={priceRef}
                   value={draftItem.price}
                   className="border w-full p-2"
@@ -471,7 +516,7 @@ const InputSales = () => {
                       handleAddItem();
                     }
                   }}
-                />
+                /> */}
               </td>
               <td className="text-center">
                 {formatNumber(
