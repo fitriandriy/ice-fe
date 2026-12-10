@@ -356,7 +356,7 @@ const Stok = () => {
                     <td>
                       <select
                         className="my-2 border-[1px] border-[#000] rounded-lg p-2 w-full"
-                        onChange={(e) => setReturWeight(e.target.value)}
+                        onChange={(e) => setReturWeight(Number(e.target.value))}
                         value={returWeight}
                       >
                         <option value={1} key={1}>10 Kg</option>

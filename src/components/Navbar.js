@@ -10,10 +10,14 @@ const NavBar = () => {
   const [anchorBiaya, setAnchorBiaya] = React.useState(null);
   const [anchorStok, setAnchorStok] = React.useState(null);
   const [anchorDo, setAnchorDo] = React.useState(null);
+  const [anchorMaster, setAnchorMaster] = React.useState(null);
+  const [anchorLaporan, setAnchorLaporan] = React.useState(null);
   const openPenjualan = Boolean(anchorPenjualan);
   const openBiaya = Boolean(anchorBiaya);
   const openStok = Boolean(anchorStok)
   const openDo = Boolean(anchorDo)
+  const openMaster = Boolean(anchorMaster)
+  const openLaporan = Boolean(anchorLaporan)
   const handleOpenPenjualan = (event) => {
     setAnchorPenjualan(event.currentTarget);
   };
@@ -26,11 +30,19 @@ const NavBar = () => {
   const handleOpenDo = (event) => {
     setAnchorDo(event.currentTarget)
   }
+  const handleOpenMaster = (event) => {
+    setAnchorMaster(event.currentTarget)
+  }
+  const handleOpenLaporan = (event) => {
+    setAnchorLaporan(event.currentTarget)
+  }
   const handleClose = () => {
     setAnchorPenjualan(null);
     setAnchorBiaya(null);
     setAnchorStok(null);
-    setAnchorDo(null)
+    setAnchorDo(null);
+    setAnchorMaster(null);
+    setAnchorLaporan(null);
   };
   return (
     <div>
@@ -144,6 +156,61 @@ const NavBar = () => {
             }
             >
               <MenuItem onClick={() => navigate("/stok")}>Hasil Produksi</MenuItem>
+            </Menu>
+
+            <button
+              id="basic-button"
+              aria-controls={openMaster ? 'basic-menu' : undefined}
+              aria-haspopup="true"
+              aria-expanded={openMaster ? 'true' : undefined}
+              onClick={handleOpenMaster}
+              className={`cursor-pointer ${
+                ["/master/customers", "/master/products"].includes(location.pathname)
+                  ? "underline text-[#222C5F] font-bold"
+                  : ""
+              }`}
+            >MASTER</button>
+            <Menu
+              id="basic-menu"
+              anchorEl={anchorMaster}
+              open={openMaster}
+              onClose={handleClose}
+              slotProps={{
+                list: {
+                  'aria-labelledby': 'basic-button',
+                },
+              }
+            }
+            >
+              <MenuItem onClick={() => navigate("/master/customers")}>Customers</MenuItem>
+              <MenuItem onClick={() => navigate("/master/products")}>Products</MenuItem>
+            </Menu>
+
+            <button
+              id="basic-button"
+              aria-controls={openLaporan ? 'basic-menu' : undefined}
+              aria-haspopup="true"
+              aria-expanded={openLaporan ? 'true' : undefined}
+              onClick={handleOpenLaporan}
+              className={`cursor-pointer ${
+                ["/laporan/penjualan"].includes(location.pathname)
+                  ? "underline text-[#222C5F] font-bold"
+                  : ""
+              }`}
+            >LAPORAN</button>
+            <Menu
+              id="basic-menu"
+              anchorEl={anchorLaporan}
+              open={openLaporan}
+              onClose={handleClose}
+              slotProps={{
+                list: {
+                  'aria-labelledby': 'basic-button',
+                },
+              }
+            }
+            >
+              <MenuItem onClick={() => navigate("/laporan/penjualan")}>Penjualan</MenuItem>
             </Menu>
           </div>
         </div>

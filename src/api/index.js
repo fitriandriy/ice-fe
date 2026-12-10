@@ -51,9 +51,47 @@ export const inputSales = async (data) => {
   }
 }
 
-export const getCustomers = async (data) => {
+export const getCustomers = async () => {
   try {
     const res = await axios.get(`${ENDPOINT}/data/customers`)
+    return res
+  } catch (error) {
+    console.log(error)
+    return error
+  }
+}
+
+export const updateCustomer = async (id, name, address, discount) => {
+  try {
+    const res = await axios.put(`${ENDPOINT}/data/customers/${id}`, {
+      name,
+      address,
+      discount
+    })
+    return res
+  } catch (error) {
+    console.log(error)
+    return error
+  }
+}
+
+export const addCustomer = async (name, address, discount) => {
+  try {
+    const res = await axios.post(`${ENDPOINT}/data/customers`, {
+      name,
+      address,
+      discount
+    })
+    return res
+  } catch (error) {
+    console.log(error)
+    return error
+  }
+}
+
+export const deleteCustomer = async (id) => {
+  try {
+    const res = await axios.delete(`${ENDPOINT}/data/customers/${id}`)
     return res
   } catch (error) {
     console.log(error)
@@ -64,6 +102,44 @@ export const getCustomers = async (data) => {
 export const getProducts = async (data) => {
   try {
     const res = await axios.get(`${ENDPOINT}/data/products`)
+    return res
+  } catch (error) {
+    console.log(error)
+    return error
+  }
+}
+
+export const updateProduct = async (id, name, weight, price) => {
+  try {
+    const res = await axios.put(`${ENDPOINT}/data/products/${id}`, {
+      name,
+      weight,
+      price
+    })
+    return res
+  } catch (error) {
+    console.log(error)
+    return error
+  }
+}
+
+export const addProduct = async (name, weight, price) => {
+  try {
+    const res = await axios.post(`${ENDPOINT}/data/products`, {
+      name,
+      weight,
+      price
+    })
+    return res
+  } catch (error) {
+    console.log(error)
+    return error
+  }
+}
+
+export const deleteProduct = async (id) => {
+  try {
+    const res = await axios.delete(`${ENDPOINT}/data/products/${id}`)
     return res
   } catch (error) {
     console.log(error)
@@ -273,6 +349,15 @@ export const updatePengisian = async (id, terjual_10kg, terjual_5kg, retur_10kg,
     const res = await axios.put(`${ENDPOINT}/deliveries/${id}`, {
       terjual_10kg, terjual_5kg, retur_10kg, retur_5kg
     })
+    return res
+  } catch (error) {
+    return error
+  }
+}
+
+export const getRecap = async (month) => {
+  try {
+    const res = await axios.get(`${ENDPOINT}/data/recap/${month}`)
     return res
   } catch (error) {
     return error

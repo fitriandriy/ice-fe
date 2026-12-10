@@ -6,6 +6,9 @@ import Costs from "../pages/costs.js"
 import InputCost from "../pages/inputCost.js"
 import Stok from "../pages/stok.js"
 import Pengisian from "../pages/do.js"
+import Customers from "../pages/customers.js"
+import Products from "../pages/products.js"
+import salesReport from "../pages/laporanPenjualan.js"
 
 const Router = () => {
   return (
@@ -18,6 +21,9 @@ const Router = () => {
         <Route exact path="/biaya/input" Component={InputCost} />
         <Route exact path="/stok" Component={Stok} />
         <Route exact path="/pengisian" Component={Pengisian} />
+        <Route exact path="/master/customers" Component={Customers} />
+        <Route exact path="/master/products" Component={Products} />
+        <Route exact path="/laporan/penjualan" Component={salesReport} />
       </Routes>
     </React.Fragment>
   )

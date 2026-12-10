@@ -152,17 +152,17 @@ const InputCost = () => {
   return (
     <div>
       <NavBar />
-      <div className="mx-auto w-[40%] flex justify-between my-5">
+      <div className="mx-auto w-[40%] gap-2 flex justify-between my-5">
         <button onClick={() => setCurrentAction(1)} className={`${
           currentAction === 1
             ? "w-[50%] bg-[#222C5F]"
             : "w-[50%] bg-gray-400"
-        } text-white px-6 py-2 font-semibold rounded-xl`}>INPUT BIAYA</button>
+        } text-white px-6 py-2 font-semibold rounded-lg`}>INPUT BIAYA</button>
         <button onClick={() => setCurrentAction(2)} className={`${
           currentAction === 2
             ? "w-[50%] bg-[#222C5F]"
             : "w-[50%] bg-gray-400"
-        } text-white px-6 py-2 font-semibold rounded-xl`}>INPUT KAS MASUK</button>
+        } text-white px-6 py-2 font-semibold rounded-lg`}>INPUT KAS MASUK</button>
       </div>
 
       {

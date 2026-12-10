@@ -125,7 +125,7 @@ const InputSales = () => {
       product_id: draftItem.product.id,
       product_name: draftItem.product.name,
       quantity: Number(draftItem.quantity),
-      price: Number(draftItem.price - selectedCustomer?.discount),
+      price: Number(draftItem.price),
       total:
         Number(draftItem.quantity) *
         Number(draftItem.price)
@@ -486,7 +486,7 @@ const InputSales = () => {
                 <input
                   type="number"
                   ref={priceRef}
-                  value={ (listProduct.find((row) => row.id === draftItem.product?.id)?.price || draftItem.price) - selectedCustomer?.discount }
+                  value={ draftItem.price }
                   className="border w-full p-2"
                   onChange={(e)=>{
                     setDraftItem(prev=>({
@@ -500,23 +500,6 @@ const InputSales = () => {
                     }
                   }}
                 />
-                {/* <input
-                  type="number"
-                  ref={priceRef}
-                  value={draftItem.price}
-                  className="border w-full p-2"
-                  onChange={(e)=>{
-                    setDraftItem(prev=>({
-                      ...prev,
-                      price:e.target.value
-                    }));
-                  }}
-                  onKeyDown={(e)=>{
-                    if(e.key==="Enter"){
-                      handleAddItem();
-                    }
-                  }}
-                /> */}
               </td>
               <td className="text-center">
                 {formatNumber(

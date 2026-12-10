@@ -45,6 +45,7 @@ const Do = () => {
       const res = await addPengisian(date, Number(driver), amount10kg, amount5kg)
       setDataPengisian((prev) => [
         ...prev, {
+          id: res.data.response.id,
           date, 
           delivery_number: res.data.delivery_number, 
           driver_id: Number(driver), 
@@ -73,6 +74,8 @@ const Do = () => {
           popup: "rounded-xl w-[350px] text-sm"
         }
       });
+
+      console.log(`INI RESPONSE ${JSON.stringify(res.data.response)}`)
     } catch (error) {
       console.log(error);
       Swal.fire({
