@@ -2,10 +2,15 @@ import React from "react"
 import Menu from '@mui/material/Menu';
 import MenuItem from '@mui/material/MenuItem';
 import { useNavigate, useLocation } from "react-router-dom";
+import { jwtDecode } from "jwt-decode";
 
 const NavBar = () => {
   const navigate = useNavigate();
   const location = useLocation();
+  const token = localStorage.getItem("token");
+  const userName = localStorage.getItem("username");
+  const decoded = jwtDecode(token);
+  const role = decoded.role;
   const [anchorPenjualan, setAnchorPenjualan] = React.useState(null);
   const [anchorBiaya, setAnchorBiaya] = React.useState(null);
   const [anchorStok, setAnchorStok] = React.useState(null);
@@ -44,6 +49,11 @@ const NavBar = () => {
     setAnchorMaster(null);
     setAnchorLaporan(null);
   };
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("username");
+    navigate("/login");
+  }
   return (
     <div>
       <div className="flex justify-between pt-5 px-10">
@@ -168,7 +178,7 @@ const NavBar = () => {
                 ["/master/customers", "/master/products"].includes(location.pathname)
                   ? "underline text-[#222C5F] font-bold"
                   : ""
-              }`}
+              } ${role === "admin" ? "hidden" : "flex"}`}
             >MASTER</button>
             <Menu
               id="basic-menu"
@@ -196,7 +206,7 @@ const NavBar = () => {
                 ["/laporan/penjualan"].includes(location.pathname)
                   ? "underline text-[#222C5F] font-bold"
                   : ""
-              }`}
+              } ${role === "admin" ? "hidden" : "flex"}`}
             >LAPORAN</button>
             <Menu
               id="basic-menu"
@@ -214,7 +224,13 @@ const NavBar = () => {
             </Menu>
           </div>
         </div>
-        <button className="rounded-xl bg-[#FFC91B] py-2 px-5 font-bold">LOGOUT</button>
+        <div className="flex gap-5 items-center">
+          <div className="flex gap-2 items-center">
+            <img src="/assets/profile-blue.png" alt="Profile" className="w-10 h-10 rounded-full" />
+            <p className="text-[#222C5F] font-semibold">{userName.toUpperCase()}</p>
+          </div>
+          <button onClick={handleLogout} className="rounded-xl bg-[#FFC91B] py-2 px-5 font-semibold">LOGOUT</button>
+        </div>
       </div>
     </div>
   )

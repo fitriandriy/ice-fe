@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import NavBar from "../components/Navbar";
-import {getProducts, updateProduct, addProduct, deleteCustomer} from "../api/index"
+import {getProducts, updateProduct, addProduct, deleteProduct} from "../api/index"
 import Swal from "sweetalert2";
 
 const Products = () => {
@@ -127,7 +127,7 @@ const Products = () => {
 
       if (!result.isConfirmed) return;
 
-      const res = await deleteCustomer(id);
+      const res = await deleteProduct(id);
 
       Swal.fire({
         icon: "success",

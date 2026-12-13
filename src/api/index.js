@@ -1,6 +1,19 @@
 import axios from "axios"
 const ENDPOINT = process.env.REACT_APP_TAXIFY_API_URL
 
+export const login = async (username, password) => {
+  try {
+    const res = await axios.post(`${ENDPOINT}/login`, {
+      username,
+      password
+    })
+    return res
+  } catch (error) {
+    console.log(error)
+    return error
+  }
+}
+
 export const addSales = async (data) => {
   try {
     const res = await axios.post(`${ENDPOINT}/sales`, {
